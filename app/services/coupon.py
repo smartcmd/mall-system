@@ -1,6 +1,7 @@
-"""优惠券促销计算引擎（由 Dev-Alice 在 feature/coupon-calc 分支实现）。"""
+"""优惠券促销计算引擎（已完成 Code Review 安全与单测加固）。"""
 from __future__ import annotations
 
+import os
 from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 from typing import Optional
@@ -9,8 +10,11 @@ from app.models import CouponInfo, DiscountResult
 
 PROMO_RULE_VERSION = "v1.0-official-promo-spec"  # 合并采用 PM-Bob 统一促销规则版本号
 DEFAULT_ROUNDING_DIGITS = 2  # 财务结算统一保留两位小数（四舍五入）
-# 演示用虚构测试密钥（将在阶段四 Code Review 中按审查意见迁移至环境变量）
-TEST_COUPON_SECRET = "sk-test-mall-coupon-demo-2026"
+
+
+def get_coupon_sign_secret() -> str:
+    """从运行环境变量读取签名密钥，避免源码硬编码凭据。"""
+    return os.getenv("MALL_COUPON_SIGN_SECRET", "")
 
 
 def _round_money(value: Decimal) -> float:
