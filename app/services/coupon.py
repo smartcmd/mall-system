@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from app.models import CouponInfo, DiscountResult
 
-PROMO_RULE_VERSION = "v0.1-skeleton"
-DEFAULT_ROUNDING_DIGITS = 2
+PROMO_RULE_VERSION = "v1.0-official-promo-spec"  # PM-Bob 统一发布的促销规则版本号
+DEFAULT_ROUNDING_DIGITS = 2  # 财务结算统一保留两位小数（四舍五入）
 
 
 def calculate_discount(
