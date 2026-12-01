@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mall-system 电商促销系统</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <div>
+          <div class="brand-title">mall-system 电商促销系统</div>
+          <div class="brand-sub">优惠券发放 · 促销引擎 · 订单结算平台</div>
+        </div>
+      </div>
+      <div class="user-area" id="userArea" style="display:none;">
+        <span id="welcomeText"></span>
+        <button class="btn btn-outline" id="logoutBtn">退出登录</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 登录视图 -->
+    <section id="loginView" class="login-wrapper">
+      <div class="card login-card">
+        <h2 class="card-title">会员登录</h2>
+        <p class="card-desc">请输入您的 mall-system 账号、密码与图片验证码</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="username">用户名</label>
+            <input id="username" name="username" type="text" placeholder="请输入用户名（如 wang）" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="password">密　码</label>
+            <input id="password" name="password" type="password" placeholder="请输入密码（区分大小写）" />
+          </div>
+          <div class="field">
+            <label for="captcha">验证码</label>
+            <div class="captcha-row">
+              <input id="captcha" name="captcha" type="text" placeholder="请输入右侧4位数字" autocomplete="off" />
+              <div id="captchaImg" class="captcha-box" title="点击刷新验证码"></div>
+            </div>
+          </div>
+          <div id="loginMsg" class="alert" style="display:none;"></div>
+          <button type="submit" id="loginBtn" class="btn btn-primary btn-block">登 录</button>
+        </form>
+        <div class="demo-hint">
+          演示账号：普通会员 <code>wang</code> / <code>123456h</code>　|　管理员 <code>admin</code> / <code>Admin123!</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主业务视图 -->
+    <section id="appView" style="display:none;">
+      <div class="grid-2">
+        <!-- 左侧：订单促销结算 -->
+        <div class="card">
+          <h2 class="card-title">商品选择与优惠券结算</h2>
+          <div class="field">
+            <label for="productSelect">选择商品</label>
+            <select id="productSelect"></select>
+          </div>
+          <div class="field">
+            <label for="quantityInput">购买数量</label>
+            <input id="quantityInput" type="text" value="1" placeholder="请输入正整数数量" />
+          </div>
+          <div class="field">
+            <label for="couponSelect">使用优惠券</label>
+            <select id="couponSelect"></select>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="previewBtn" class="btn btn-outline">试算优惠</button>
+            <button type="button" id="submitOrderBtn" class="btn btn-primary">提交订单并结算</button>
+          </div>
+          <div id="checkoutMsg" class="alert" style="display:none;"></div>
+          <div id="summaryBox" class="summary-box" style="display:none;">
+            <div class="summary-row"><span>商品原价</span><strong id="sumOrig">¥0.00</strong></div>
+            <div class="summary-row"><span>优惠抵扣</span><strong id="sumDisc" class="discount-text">-¥0.00</strong></div>
+            <div class="summary-row total"><span>实付金额</span><strong id="sumFinal">¥0.00</strong></div>
+          </div>
+        </div>
+
+        <!-- 右侧：领券中心 -->
+        <div class="card">
+          <h2 class="card-title">促销领券中心</h2>
+          <div id="claimMsg" class="alert" style="display:none;"></div>
+          <div id="templateList" class="coupon-list"></div>
+        </div>
+      </div>
+
+      <!-- 管理员区域 -->
+      <div class="card" id="adminPanel" style="display:none; margin-top:20px;">
+        <h2 class="card-title">促销管理后台：发布新优惠券</h2>
+        <div class="admin-grid">
+          <input id="admId" placeholder="券编号（如 CPN-NEW200）" />
+          <input id="admName" placeholder="券名称（如 满200减35券）" />
+          <select id="admType">
+            <option value="FULL_REDUCTION">满减券 (FULL_REDUCTION)</option>
+            <option value="PERCENT_DISCOUNT">折扣券 (PERCENT_DISCOUNT)</option>
+          </select>
+          <input id="admMin" type="number" step="0.01" placeholder="满减门槛（元）" value="200" />
+          <input id="admVal" type="number" step="0.01" placeholder="减免额或折扣(0.85)" value="35" />
+          <input id="admQuota" type="number" placeholder="发放总量" value="100" />
+        </div>
+        <button id="createCouponBtn" class="btn btn-primary" style="margin-top:12px;">发布促销券</button>
+        <div id="adminMsg" class="alert" style="display:none;"></div>
+      </div>
+
+      <!-- 我的历史订单 -->
+      <div class="card" style="margin-top:20px;">
+        <h2 class="card-title">我的订单记录</h2>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>订单编号</th>
+              <th>商品名称</th>
+              <th>数量</th>
+              <th>原价</th>
+              <th>优惠金额</th>
+              <th>实付金额</th>
+              <th>下单时间</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody">
+            <tr><td colspan="7" class="empty-cell">暂无订单记录</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
