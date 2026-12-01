@@ -7,8 +7,8 @@ from typing import Optional
 
 from app.models import CouponInfo, DiscountResult
 
-PROMO_RULE_VERSION = "v1.0-alice-coupon-engine"
-DEFAULT_ROUNDING_DIGITS = 2
+PROMO_RULE_VERSION = "v1.0-official-promo-spec"  # 合并采用 PM-Bob 统一促销规则版本号
+DEFAULT_ROUNDING_DIGITS = 2  # 财务结算统一保留两位小数（四舍五入）
 # 演示用虚构测试密钥（将在阶段四 Code Review 中按审查意见迁移至环境变量）
 TEST_COUPON_SECRET = "sk-test-mall-coupon-demo-2026"
 
